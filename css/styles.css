@@ -1,0 +1,293 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121824;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#game-container {
+    background-color: #1e293b;
+    width: 100%;
+    max-width: 850px;
+    min-height: 580px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    padding: 30px;
+    position: relative;
+    border: 2px solid #334155;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    color: #38bdf8;
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    max-width: 500px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.btn-main {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-main:hover { background-color: #0369a1; transform: scale(1.02); }
+
+.btn-secondary {
+    background-color: transparent;
+    color: #94a3b8;
+    border: 2px solid #475569;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover { color: white; border-color: #94a3b8; }
+
+.btn-danger {
+    background-color: #b91c1c;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-danger:hover { background-color: #991b1b; }
+
+.quiz-actions-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.map-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 700px;
+    margin: 25px 0;
+}
+
+.btn-mission {
+    background-color: #334155;
+    border: 2px solid #475569;
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.btn-mission:hover:not(:disabled) { border-color: #38bdf8; transform: translateY(-2px); }
+.btn-mission:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-mission .icon { font-size: 2.2rem; }
+.btn-mission .title { font-weight: 600; font-size: 1rem; }
+.btn-mission .badge {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background-color: #475569;
+}
+.btn-mission .badge.complete { background-color: #16a34a; font-weight: bold; }
+
+.progress-bar-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 15px 0 25px 0;
+    text-align: left;
+}
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background-color: #334155;
+    border-radius: 7px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+#global-progress-fill {
+    height: 100%;
+    background-color: #16a34a;
+    transition: width 0.5s ease;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+.ods-indicator { color: #f59e0b; font-weight: bold; }
+.question-text { font-size: 1.3rem; margin-bottom: 25px; line-height: 1.5; color: #f8fafc; }
+.quiz-options { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 550px; }
+
+.btn-option {
+    background-color: #334155;
+    color: white;
+    border: 1px solid #475569;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+    line-height: 1.4;
+    transition: all 0.2s;
+}
+.btn-option:hover:not(:disabled) { background-color: #475569; border-color: #38bdf8; }
+
+.btn-option.correct { background-color: #16a34a !important; border-color: #22c55e !important; font-weight: bold; }
+.btn-option.wrong { background-color: #dc2626 !important; border-color: #ef4444 !important; opacity: 0.8; }
+
+.feedback-box {
+    background-color: #0f172a;
+    border: 2px solid #38bdf8;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 550px;
+    text-align: left;
+}
+.feedback-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 6px; }
+.feedback-title.success { color: #22c55e; }
+.feedback-title.danger { color: #ef4444; }
+.feedback-box p { margin-bottom: 15px; line-height: 1.6; color: #cbd5e1; }
+.hidden { display: none !important; }
+
+.instructions { color: #94a3b8; margin-bottom: 15px; font-size: 0.95rem; }
+
+/* ESTILOS ADICIONAIS JOGO 3: LINHA DO TEMPO */
+.timeline-slots {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 750px;
+    justify-content: center;
+}
+.timeline-slot {
+    background-color: #0f172a;
+    border: 2px dashed #475569;
+    border-radius: 8px;
+    width: 160px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #64748b;
+    position: relative;
+}
+.timeline-cards-pool {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.timeline-card {
+    background-color: #334155;
+    border: 2px solid #64748b;
+    border-radius: 8px;
+    width: 150px;
+    height: 95px;
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: grab;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.timeline-card:active { cursor: grabbing; }
+
+/* ESTILOS ADICIONAIS JOGO 4: ESTEIRA RECOLHEDORA */
+.factory-ui {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 500px;
+    justify-content: center;
+}
+.btn-bin {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    flex: 1;
+    transition: transform 0.1s;
+}
+.btn-bin:active { transform: scale(0.95); }
+.bin-organic { background-color: #854d0e; }
+.bin-recycle { background-color: #1e3a8a; }
+.bin-e-waste { background-color: #b45309; }
+
+.canvas-wrapper {
+    background: #0f172a;
+    padding: 4px;
+    border-radius: 8px;
+    border: 2px solid #475569;
+}
+canvas { display: block; max-width: 100%; height: auto; }

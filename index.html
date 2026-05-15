@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão ODS: Agenda 2030</title>
+    <!-- Vinculando o CSS Externo -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="game-container">
+        
+        <!-- TELA 1: MENU PRINCIPAL -->
+        <div id="screen-menu" class="screen active">
+            <h1>Missão ODS</h1>
+            <p class="subtitle">Torne-se um guardião do planeta e complete as missões interativas da Agenda 2030 da ONU!</p>
+            <button class="btn-main" onclick="changeScreen('map')">Iniciar Jornada</button>
+        </div>
+
+        <!-- TELA 2: MAPA DE MISSÕES -->
+        <div id="screen-map" class="screen">
+            <h2>Mapa de Missões ODS</h2>
+            <p>Selecione uma missão no mapa para começar a restaurar o equilíbrio do planeta:</p>
+            <div class="map-grid">
+                <button id="btn-mission-1" class="btn-mission" onclick="startMission('quiz')">
+                    <span class="icon">💬</span>
+                    <span class="title">Missão 1: Dilemas Sociais</span>
+                    <span class="badge" id="badge-quiz">Pendente</span>
+                </button>
+                <button id="btn-mission-2" class="btn-mission" onclick="startMission('erros')">
+                    <span class="icon">🔍</span>
+                    <span class="title">Missão 2: Impactos Ambientais</span>
+                    <span class="badge" id="badge-erros">Pendente</span>
+                </button>
+                <button id="btn-mission-3" class="btn-mission" onclick="startMission('timeline')">
+                    <span class="icon">⏳</span>
+                    <span class="title">Missão 3: Linha do Tempo</span>
+                    <span class="badge" id="badge-timeline">Pendente</span>
+                </button>
+                <button id="btn-mission-4" class="btn-mission" onclick="startMission('factory')">
+                    <span class="icon">🏭</span>
+                    <span class="title">Missão 4: Eco-Fábrica</span>
+                    <span class="badge" id="badge-factory">Pendente</span>
+                </button>
+            </div>
+            <div class="progress-bar-container">
+                <p>Progresso Global da Agenda:</p>
+                <div class="progress-bar">
+                    <div id="global-progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            <button class="btn-secondary" onclick="changeScreen('menu')">Voltar ao Menu</button>
+        </div>
+
+        <!-- TELA JOGO 1: QUIZ -->
+        <div id="screen-game-quiz" class="screen">
+            <div class="game-header">
+                <span class="ods-indicator">ODS 1, 4, 5, 8 & 10: Desenvolvimento Socioeconômico</span>
+                <div class="stats">Fase: <span id="quiz-phase">1</span>/5 | Acertos: <span id="quiz-score-live">0</span></div>
+            </div>
+            <div class="game-box">
+                <p id="quiz-question" class="question-text">Carregando dilema...</p>
+                <div class="quiz-options">
+                    <button id="quiz-opt-a" class="btn-option" onclick="selectQuizOption('A')">Opção A</button>
+                    <button id="quiz-opt-b" class="btn-option" onclick="selectQuizOption('B')">Opção B</button>
+                </div>
+                <div id="quiz-feedback" class="feedback-box hidden">
+                    <div id="quiz-feedback-status" class="feedback-title">Resultado</div>
+                    <p id="quiz-feedback-text"></p>
+                    <div id="quiz-buttons-container" class="quiz-actions-group">
+                        <button id="quiz-next-btn" class="btn-main" onclick="nextQuizQuestion()">Continuar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA JOGO 2: 7 ERROS -->
+        <div id="screen-game-erros" class="screen">
+            <div class="game-header">
+                <span class="ods-indicator">ODS 6, 13, 14 & 15: Ecossistemas e Clima</span>
+                <div class="stats">Ameaças Encontradas: <span id="erros-count">0</span>/4</div>
+            </div>
+            <p class="instructions">Analise o ecossistema abaixo e clique nos focos de degradação ambiental para restaurá-los!</p>
+            <div class="canvas-wrapper">
+                <canvas id="errosCanvas" width="600" height="350"></canvas>
+            </div>
+            <div id="erros-feedback" class="feedback-box hidden">
+                <p id="erros-feedback-text"></p>
+                <button class="btn-main" onclick="dismissErrosFeedback()">Entendido!</button>
+            </div>
+            <button class="btn-secondary" onclick="changeScreen('map')" style="margin-top: 15px;">Abandonar Missão</button>
+        </div>
+
+        <!-- TELA JOGO 3: LINHA DO TEMPO -->
+        <div id="screen-game-timeline" class="screen">
+            <div class="game-header">
+                <span class="ods-indicator">ODS 7 & 13: Ação Climática e Energia Limpa</span>
+                <div class="stats">Desafio de Ordenação Histórica</div>
+            </div>
+            <p class="instructions">Arraste os cartões e posicione-os nos slots vazios ordenando do evento <strong>Mais Antigo (Esquerda)</strong> para o <strong>Mais Recente (Direita)</strong>.</p>
+            
+            <div class="timeline-slots">
+                <div class="timeline-slot" id="slot-0" ondragover="allowDrop(event)" ondrop="dropCard(event)">Slot 1 (Mais Antigo)</div>
+                <div class="timeline-slot" id="slot-1" ondragover="allowDrop(event)" ondrop="dropCard(event)">Slot 2</div>
+                <div class="timeline-slot" id="slot-2" ondragover="allowDrop(event)" ondrop="dropCard(event)">Slot 3</div>
+                <div class="timeline-slot" id="slot-3" ondragover="allowDrop(event)" ondrop="dropCard(event)">Slot 4 (Mais Recente)</div>
+            </div>
+
+            <div class="timeline-cards-pool" id="cards-pool" ondragover="allowDrop(event)" ondrop="dropCard(event)">
+                <!-- Cards injetados via JS -->
+            </div>
+
+            <button class="btn-main" onclick="validateTimelineOrder()">Entregar Linha do Tempo</button>
+            
+            <div id="timeline-feedback" class="feedback-box hidden">
+                <div id="timeline-feedback-title" class="feedback-title">Resultado</div>
+                <p id="timeline-feedback-text"></p>
+                <div id="timeline-buttons" class="quiz-actions-group"></div>
+            </div>
+        </div>
+
+        <!-- TELA JOGO 4: ECO-FÁBRICA -->
+        <div id="screen-game-factory" class="screen">
+            <div class="game-header">
+                <span class="ods-indicator">ODS 11 & 12: Produção e Consumo Responsáveis</span>
+                <div class="stats">Pontos: <span id="factory-score">0</span>/60 | Vidas: <span id="factory-lives">3</span></div>
+            </div>
+            <p class="instructions">Clique nos botões coloridos para separar os resíduos na lixeira correta antes que caiam da esteira!</p>
+            
+            <div class="canvas-wrapper">
+                <canvas id="factoryCanvas" width="500" height="300"></canvas>
+            </div>
+
+            <div class="factory-ui">
+                <button class="btn-bin bin-organic" onclick="classifyFallingItem('organico')">Orgânico (Marrom)</button>
+                <button class="btn-bin bin-recycle" onclick="classifyFallingItem('reciclevel')">Reciclável (Azul)</button>
+                <button class="btn-bin bin-e-waste" onclick="classifyFallingItem('eletronico')">Eletrônico (Laranja)</button>
+            </div>
+
+            <div id="factory-feedback" class="feedback-box hidden">
+                <div id="factory-feedback-title" class="feedback-title">Resultado Coleta</div>
+                <p id="factory-feedback-text"></p>
+                <div id="factory-buttons" class="quiz-actions-group"></div>
+            </div>
+            <button class="btn-secondary" onclick="stopFactoryGame(); changeScreen('map');" style="margin-top: 15px;">Voltar ao Mapa</button>
+        </div>
+        
+    </div>
+
+    <!-- Vinculando scripts divididos (a ordem importa para dependências globais) -->
+    <script src="js/state.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/erros.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/factory.js"></script>
+</body>
+</html>
